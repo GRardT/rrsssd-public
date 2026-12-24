@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Runtime data: article logs, queue state and reports
+var/
+reports/
+*.log
+*.jsonl

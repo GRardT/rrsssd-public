@@ -1,0 +1,46 @@
+# Use the PyTorch CPU wheel index for torch-family packages.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# FastAPI and web framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# Database
+sqlalchemy==2.0.25
+psycopg2-binary==2.9.9
+pgvector==0.2.4
+
+# Miniflux API client
+miniflux==1.0.0
+
+# Text extraction
+trafilatura==1.6.3
+# trafilatura 1.6 imports lxml.html.clean, which now ships separately.
+lxml==6.1.3
+lxml_html_clean==0.4.5
+jusText==3.0.2
+
+# Embeddings and ML
+sentence-transformers==2.7.0
+transformers==4.46.3
+tokenizers==0.20.3
+huggingface-hub==0.23.4
+torch==2.1.2
+numpy==1.26.3
+
+# Scheduling
+apscheduler==3.10.4
+
+# Configuration
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# HTTP client for health checks
+httpx==0.26.0
+
+# Logging
+structlog==24.1.0
+
+# Utilities
+python-json-logger==2.0.7
+tenacity==8.2.3

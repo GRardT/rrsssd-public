@@ -1,0 +1,14 @@
+[Unit]
+Description=Local llama-server for rrsssd deferred fallback
+After=default.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=LLAMA_ARG_HOST=0.0.0.0
+ExecStart=%h/.local/bin/llama-server -hf unsloth/Qwen3-1.7B-GGUF:IQ4_NL --temp 0.7 --min-p 0.0 --top-p 0.8 --top-k 20 --reasoning off -c 8192 --cache-ram 0 -np 1 -t 4 --port 8082
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

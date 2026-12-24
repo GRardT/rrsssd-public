@@ -1,0 +1,14 @@
+# Optional host telemetry for the deferred local judge.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.local-judge.yml up -d
+#
+# The local judge only runs when the host is idle, so the deduper needs to read
+# host temperature and CPU usage. Everything is mounted read-only, but the
+# container metadata directory exposes the environment of every container on the
+# host. Leave this file out if you do not use the local judge.
+services:
+  deduper:
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys/class/thermal:/host/sys/class/thermal:ro
+      - /var/lib/docker/containers:/host/var/lib/docker/containers:ro
